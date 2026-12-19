@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0c0807" />
   <title>Hẹn Xem Phim — Toàn × Hiền</title>
-  <meta name="description" content="Chọn khung giờ xem phim và kèo ăn chơi sau rạp cùng Toàn." />
+  <meta name="description" content="Chọn khung giờ xem phim và kèo ăn chơi sau rạp cùng anh." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,10 +33,10 @@
   <main class="app-shell">
     <!-- Header -->
     <header class="app-header">
-      <div class="header-art-wrap" aria-hidden="true">
+      <div class="header-art-wrap">
         <img
           src="assets/mini-header-couple.jpg"
-          alt=""
+          alt="Minh họa cặp đôi cầm vé xem phim"
           class="header-art"
           loading="eager"
           onerror="this.closest('.header-art-wrap').classList.add('is-missing')"
@@ -47,7 +47,7 @@
         <span id="eyebrowText">Lời mời riêng tư</span>
       </div>
       <h1 class="app-title" id="appTitle">Đi xem phim với <em>anh</em> nha</h1>
-      <p class="app-subtitle" id="appSubtitle">Chọn giờ hợp mood nhất, phần còn lại cứ để Toàn lo.</p>
+      <p class="app-subtitle" id="appSubtitle">Chọn giờ hợp mood nhất, phần còn lại cứ để anh lo.</p>
       <div class="movie-meta">
         <span class="meta-pill" id="metaMovie">🎬 Avengers: Doomsday</span>
         <span class="meta-pill" id="metaCinema">📍 Galaxy Cine+ Vincom Vinh</span>
@@ -83,10 +83,10 @@
           <h2 class="section-title" id="step1Title">Em thích đi suất nào?</h2>
           <p class="section-desc">Chạm vào 1 khung giờ để xem giờ ra dự kiến &amp; kèo ăn hợp buổi.</p>
         </div>
-        <div class="mini-thumb" aria-hidden="true">
+        <div class="mini-thumb">
           <img
             src="assets/mini-popcorn.jpg"
-            alt=""
+            alt="Bắp rang bơ và hai ly nước"
             onerror="this.closest('.mini-thumb').classList.add('is-missing')"
           />
         </div>
@@ -118,12 +118,12 @@
       <div class="section-head">
         <div class="section-head-text">
           <h2 class="section-title" id="step2Title">Xem xong đi ăn / làm gì?</h2>
-          <p class="section-desc" id="step2Desc">Chọn được nhiều món cùng lúc nha.</p>
+          <p class="section-desc" id="step2Desc">Chọn được nhiều món cùng lúc nha (có thể bỏ qua).</p>
         </div>
-        <div class="mini-thumb" aria-hidden="true">
+        <div class="mini-thumb">
           <img
             src="assets/mini-night-food.jpg"
-            alt=""
+            alt="Tô mì nóng sau giờ xem phim"
             onerror="this.closest('.mini-thumb').classList.add('is-missing')"
           />
         </div>
@@ -140,17 +140,17 @@
         <button type="button" class="food-card food-card--wide food-card--any" id="anyFoodBtn">
           <span class="food-special-text">
             <span class="food-name">Gì cũng được, anh chọn đi</span>
-            <span class="food-sub">Giao toàn quyền dẫn đường cho Toàn</span>
+            <span class="food-sub">Giao toàn quyền dẫn đường cho anh</span>
           </span>
           <span class="food-special-badge">✨ Chốt nhanh</span>
         </button>
 
-        <button type="button" class="food-card food-card--wide" id="otherFoodToggle">
+        <button type="button" class="food-card food-card--wide" id="otherFoodToggle" aria-expanded="false" aria-controls="customFoodBox">
           <span class="food-special-text">
             <span class="food-name">Món khác...</span>
             <span class="food-sub">Tự gõ quán hoặc món em đang thèm</span>
           </span>
-          <span class="food-special-icon" aria-hidden="true">＋</span>
+          <span class="food-special-icon" id="otherFoodIcon" aria-hidden="true">＋</span>
         </button>
       </div>
 
@@ -170,7 +170,7 @@
 
       <div class="panel-actions panel-actions--row">
         <button type="button" class="btn-secondary btn-back" data-go-step="1">← Đổi giờ</button>
-        <button type="button" class="btn-primary" id="toStep3Btn">Tiếp theo →</button>
+        <button type="button" class="btn-primary" id="toStep3Btn">Tiếp theo (chọn sau) →</button>
       </div>
     </section>
 
@@ -181,10 +181,10 @@
           <h2 class="section-title" id="step3Title">Ghi chú xíu trước khi chốt</h2>
           <p class="section-desc">Không viết cũng không sao, đúng giờ anh qua đón.</p>
         </div>
-        <div class="mini-thumb" aria-hidden="true">
+        <div class="mini-thumb">
           <img
             src="assets/mini-ticket-charm.jpg"
-            alt=""
+            alt="Cuộn phim và trái tim"
             onerror="this.closest('.mini-thumb').classList.add('is-missing')"
           />
         </div>
@@ -200,8 +200,8 @@
           <span class="summary-v" id="summaryFoods">—</span>
         </div>
         <div class="summary-row">
-          <span class="summary-k">Rạp &amp; phim</span>
-          <span class="summary-v" id="summaryMovie">—</span>
+          <span class="summary-k">Phim &amp; rạp</span>
+          <div class="summary-v summary-v--stack" id="summaryMovie">—</div>
         </div>
       </div>
 
@@ -241,6 +241,7 @@
               <img
                 src="assets/mini-ticket-charm.jpg"
                 alt=""
+                aria-hidden="true"
                 class="ticket-stamp-img"
                 onerror="this.style.display='none'"
               />

@@ -41,7 +41,7 @@ const COPY = {
     "14:45": "Suất giữa chiều thong thả, coi xong vừa đẹp ra dạo mát.",
     "15:30": "Đỡ nắng chiều, hết phim bước ra là vừa lúc lên đèn.",
     "16:15": "Khung giờ vàng luôn, xem xong đi ăn tối là chuẩn bài.",
-    "17:30": "Đón em lúc chiều dịu, hết phim mình đi ăn ngon nha.",
+    "17:30": "Đón em lúc chiều dịu, hết phim anh chở em đi ăn ngon nha.",
     "18:15": "Giờ đẹp khỏi bàn, coi xong trời mát đi đâu cũng thích.",
     "19:00": "Suất tối chuẩn chỉnh, xem xong ăn nhẹ rồi lượn phố ha.",
     "19:30": "Ăn nhẹ xíu rồi vào rạp, suất này xem phim cực cuốn.",
@@ -53,7 +53,7 @@ const COPY = {
   },
   anyFoodToasts: [
     "Câu 'gì cũng được' này anh nghe quen lắm rồi nha, để anh lo hết!",
-    "Chốt luôn quyền chọn quán về tay Toàn, cấm chê lúc tới nơi nha.",
+    "Chốt luôn quyền chọn quán về tay anh, cấm chê lúc tới nơi nha.",
     "Nhận kèo dẫn đường! Hết phim cứ ngồi sau xe anh chở đi ăn ngon.",
     "Giao toàn quyền cho anh là nước đi thông minh rồi đó Hiền ơi."
   ],
@@ -107,7 +107,7 @@ const FOOD_BUCKETS = {
     items: [
       "Cà phê chill",
       "Trà sữa + bánh ngọt",
-      "Nước mía / ăn vặt",
+      "Ăn vặt / bánh tráng",
       "Dạo Quảng trường hóng gió"
     ]
   },
@@ -219,7 +219,7 @@ function initMeta() {
   $("#metaMovie").textContent = `🎬 ${CONFIG.movieTitle}`;
   $("#metaCinema").textContent = `📍 ${CONFIG.cinemaName}`;
   $("#metaDuration").textContent = `⏱ ~${CONFIG.estimatedDurationMinutes} phút`;
-  $("#appSubtitle").textContent = `Chọn giờ hợp mood nhất, phần còn lại cứ để ${CONFIG.senderName} lo.`;
+  $("#appSubtitle").textContent = "Chọn giờ hợp mood nhất, phần còn lại cứ để anh lo.";
   $("#footerText").textContent = `Made with warm cinema vibes by ${CONFIG.senderName} for ${CONFIG.partnerName}`;
   $("#confirmHeadline").textContent = COPY.confirmHeadline;
 
@@ -382,7 +382,7 @@ function renderStep2() {
 
   $("#step2TimeSummary").textContent = `${state.selectedSlot} → ra ~${endInfo.display}`;
   $("#step2Desc").textContent =
-    `Hết phim tầm ${endInfo.display}, mình đánh dấu sẵn những kèo “Hợp giờ” ở trên nha.`;
+    `Hết phim tầm ${endInfo.display}, anh đánh dấu sẵn những kèo “Hợp giờ” ở trên nha (có thể bỏ qua).`;
 
   const container = $("#foodContainer");
   container.innerHTML = "";
@@ -466,6 +466,11 @@ function renderSelectedChips() {
   state.customFoods.forEach((item) => list.push({ text: item, type: "custom" }));
   if (state.anyFoodMode) list.push({ text: ANY_FOOD_LABEL, type: "any" });
 
+  const nextBtn = $("#toStep3Btn");
+  if (nextBtn) {
+    nextBtn.textContent = list.length === 0 ? "Tiếp theo (chọn sau) →" : "Tiếp theo →";
+  }
+
   if (list.length === 0) {
     bar.hidden = true;
     bar.innerHTML = "";
@@ -523,7 +528,8 @@ function renderStep3Summary() {
   const foods = getSelectedFoodsList();
   $("#summaryTime").textContent = `${state.selectedSlot} → ~${endInfo.display}`;
   $("#summaryFoods").textContent = foods.length ? foods.join(" • ") : ANY_FOOD_LABEL;
-  $("#summaryMovie").textContent = `${CONFIG.movieTitle} • ${CONFIG.cinemaName}`;
+  $("#summaryMovie").innerHTML =
+    `<span class="summary-line">${CONFIG.movieTitle}</span><span class="summary-line summary-line--sub">${CONFIG.cinemaName}</span>`;
 }
 
 function resetDodgeButton() {
@@ -704,7 +710,7 @@ async function confirmDate() {
   const discordResult = await sendDiscordNotification(ticket);
   const statusEl = $("#discordStatusText");
   if (discordResult.sent) {
-    statusEl.textContent = `Đã báo cho ${CONFIG.senderName} qua Discord rồi nha ✨`;
+    statusEl.textContent = "Đã báo cho anh qua Discord rồi nha ✨";
     showToast("Đã chốt kèo và gửi vé cho anh rồi!");
   } else if (discordResult.reason === "missing_endpoint") {
     statusEl.textContent = "Bấm 'Copy tin nhắn gửi anh' hoặc 'Lưu ảnh vé' để giữ kèo nha.";
@@ -1280,7 +1286,10 @@ function bindEvents() {
   $("#otherFoodToggle").addEventListener("click", () => {
     const box = $("#customFoodBox");
     box.hidden = !box.hidden;
-    if (!box.hidden) {
+    const isOpen = !box.hidden;
+    $("#otherFoodIcon").textContent = isOpen ? "−" : "＋";
+    $("#otherFoodToggle").setAttribute("aria-expanded", isOpen ? "true" : "false");
+    if (isOpen) {
       $("#customFoodInput").focus();
     }
   });
