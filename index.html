@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c0807" />
+  <title>Hẹn Xem Phim — Toàn × Hiền</title>
+  <meta name="description" content="Chọn khung giờ xem phim và kèo ăn chơi sau rạp cùng Toàn." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background video stage + animated warm cinema gradient fallback + scrim -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-fallback"></div>
+    <video
+      id="bgVideo"
+      class="bg-video"
+      src="assets/hero-loop.mp4"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="auto"
+    ></video>
+    <div class="bg-scrim"></div>
+  </div>
+
+  <main class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-art-wrap" aria-hidden="true">
+        <img
+          src="assets/mini-header-couple.jpg"
+          alt=""
+          class="header-art"
+          loading="eager"
+          onerror="this.closest('.header-art-wrap').classList.add('is-missing')"
+        />
+      </div>
+      <div class="header-eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span id="eyebrowText">Lời mời riêng tư</span>
+      </div>
+      <h1 class="app-title" id="appTitle">Đi xem phim với <em>anh</em> nha</h1>
+      <p class="app-subtitle" id="appSubtitle">Chọn giờ hợp mood nhất, phần còn lại cứ để Toàn lo.</p>
+      <div class="movie-meta">
+        <span class="meta-pill" id="metaMovie">🎬 Avengers: Doomsday</span>
+        <span class="meta-pill" id="metaCinema">📍 Galaxy Cine+ Vincom Vinh</span>
+        <span class="meta-pill" id="metaDuration">⏱ ~150 phút</span>
+      </div>
+    </header>
+
+    <!-- Step Progress Bar -->
+    <nav class="stepper" id="stepper" aria-label="Tiến độ chọn kèo">
+      <div class="stepper-labels">
+        <button type="button" class="step-item is-active" data-step-nav="1">
+          <span class="step-num">1</span>
+          <span>Chọn giờ</span>
+        </button>
+        <button type="button" class="step-item" data-step-nav="2">
+          <span class="step-num">2</span>
+          <span>Ăn gì sau phim</span>
+        </button>
+        <button type="button" class="step-item" data-step-nav="3">
+          <span class="step-num">3</span>
+          <span>Chốt vé</span>
+        </button>
+      </div>
+      <div class="step-track" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="stepProgressBar">
+        <div class="step-fill" id="stepFill"></div>
+      </div>
+    </nav>
+
+    <!-- STEP 1: Time Slot Selection (Core Focus) -->
+    <section class="glass-card step-panel is-active" id="step1" aria-labelledby="step1Title">
+      <div class="section-head">
+        <div class="section-head-text">
+          <h2 class="section-title" id="step1Title">Em thích đi suất nào?</h2>
+          <p class="section-desc">Chạm vào 1 khung giờ để xem giờ ra dự kiến &amp; kèo ăn hợp buổi.</p>
+        </div>
+        <div class="mini-thumb" aria-hidden="true">
+          <img
+            src="assets/mini-popcorn.jpg"
+            alt=""
+            onerror="this.closest('.mini-thumb').classList.add('is-missing')"
+          />
+        </div>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Lọc theo buổi">
+        <button type="button" class="filter-chip is-active" data-filter="all" role="tab" aria-selected="true">Tất cả (14)</button>
+        <button type="button" class="filter-chip" data-filter="afternoon" role="tab" aria-selected="false">Chiều</button>
+        <button type="button" class="filter-chip" data-filter="golden" role="tab" aria-selected="false">Gần tối</button>
+        <button type="button" class="filter-chip" data-filter="evening" role="tab" aria-selected="false">Tối</button>
+        <button type="button" class="filter-chip" data-filter="late" role="tab" aria-selected="false">Muộn</button>
+      </div>
+
+      <div id="slotGroupsContainer" class="slot-groups" aria-live="polite"></div>
+
+      <div id="slotQuoteBox" class="slot-quote-wrap" hidden>
+        <div class="slot-quote" id="slotQuote"></div>
+      </div>
+
+      <div class="panel-actions">
+        <button type="button" class="btn-primary" id="toStep2Btn" disabled>
+          Chọn giờ xong rồi, tiếp nha →
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 2: After-Movie Food & Activity -->
+    <section class="glass-card step-panel" id="step2" aria-labelledby="step2Title" hidden>
+      <div class="section-head">
+        <div class="section-head-text">
+          <h2 class="section-title" id="step2Title">Xem xong đi ăn / làm gì?</h2>
+          <p class="section-desc" id="step2Desc">Chọn được nhiều món cùng lúc nha.</p>
+        </div>
+        <div class="mini-thumb" aria-hidden="true">
+          <img
+            src="assets/mini-night-food.jpg"
+            alt=""
+            onerror="this.closest('.mini-thumb').classList.add('is-missing')"
+          />
+        </div>
+      </div>
+
+      <div class="selected-slot-banner" id="step2TimeBanner">
+        <span class="banner-label">Suất đã chọn</span>
+        <span class="banner-value" id="step2TimeSummary">—</span>
+      </div>
+
+      <div id="foodContainer" class="food-sections"></div>
+
+      <div class="food-special-grid">
+        <button type="button" class="food-card food-card--wide food-card--any" id="anyFoodBtn">
+          <span class="food-special-text">
+            <span class="food-name">Gì cũng được, anh chọn đi</span>
+            <span class="food-sub">Giao toàn quyền dẫn đường cho Toàn</span>
+          </span>
+          <span class="food-special-badge">✨ Chốt nhanh</span>
+        </button>
+
+        <button type="button" class="food-card food-card--wide" id="otherFoodToggle">
+          <span class="food-special-text">
+            <span class="food-name">Món khác...</span>
+            <span class="food-sub">Tự gõ quán hoặc món em đang thèm</span>
+          </span>
+          <span class="food-special-icon" aria-hidden="true">＋</span>
+        </button>
+      </div>
+
+      <div class="custom-food-box" id="customFoodBox" hidden>
+        <input
+          type="text"
+          id="customFoodInput"
+          class="glass-input"
+          maxlength="60"
+          placeholder="Ví dụ: Bánh mướt, kem bơ, chè thập cẩm..."
+          enterkeyhint="done"
+        />
+        <button type="button" class="btn-add-food" id="addCustomFoodBtn">Thêm</button>
+      </div>
+
+      <div id="selectedFoodsBar" class="selected-chips-bar" hidden></div>
+
+      <div class="panel-actions panel-actions--row">
+        <button type="button" class="btn-secondary btn-back" data-go-step="1">← Đổi giờ</button>
+        <button type="button" class="btn-primary" id="toStep3Btn">Tiếp theo →</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: Optional Note & Confirm -->
+    <section class="glass-card step-panel" id="step3" aria-labelledby="step3Title" hidden>
+      <div class="section-head">
+        <div class="section-head-text">
+          <h2 class="section-title" id="step3Title">Ghi chú xíu trước khi chốt</h2>
+          <p class="section-desc">Không viết cũng không sao, đúng giờ anh qua đón.</p>
+        </div>
+        <div class="mini-thumb" aria-hidden="true">
+          <img
+            src="assets/mini-ticket-charm.jpg"
+            alt=""
+            onerror="this.closest('.mini-thumb').classList.add('is-missing')"
+          />
+        </div>
+      </div>
+
+      <div class="summary-preview">
+        <div class="summary-row">
+          <span class="summary-k">Khung giờ</span>
+          <span class="summary-v summary-v--amber" id="summaryTime">—</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-k">Sau phim</span>
+          <span class="summary-v" id="summaryFoods">—</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-k">Rạp &amp; phim</span>
+          <span class="summary-v" id="summaryMovie">—</span>
+        </div>
+      </div>
+
+      <label class="field-label" for="noteInput">Lời nhắn cho anh (tuỳ chọn)</label>
+      <textarea
+        id="noteInput"
+        class="glass-textarea"
+        maxlength="240"
+        placeholder="Ví dụ: Qua đón em trước 15 phút nha, nay em muốn ngồi hàng giữa..."
+      ></textarea>
+      <div class="char-counter"><span id="noteCount">0</span>/240</div>
+
+      <div class="action-stack">
+        <button type="button" class="btn-primary btn-confirm" id="confirmBtn">
+          Chốt kèo này! 🎟
+        </button>
+        <div class="dodge-zone" id="dodgeZone">
+          <button type="button" class="btn-dodge" id="dodgeBtn">Không đi đâu</button>
+        </div>
+        <button type="button" class="btn-ghost-link" data-go-step="2">← Quay lại chọn món</button>
+      </div>
+    </section>
+
+    <!-- CONFIRMED VIEW: Double Electronic Ticket -->
+    <section class="ticket-stage" id="ticketStage" hidden aria-live="polite">
+      <div class="confirm-banner">
+        <div class="confirm-kicker">Đã xác nhận lịch hẹn</div>
+        <h2 class="confirm-headline" id="confirmHeadline">Chốt kèo thành công! Hẹn Hiền ở Galaxy Vincom Vinh</h2>
+        <p class="confirm-sub" id="discordStatusText"></p>
+      </div>
+
+      <div class="ticket-wrap">
+        <article class="ticket" aria-label="Thẻ vé đôi điện tử">
+          <div class="ticket-head">
+            <div class="ticket-head-top">
+              <span class="ticket-badge">★ Vé đôi điện tử</span>
+              <img
+                src="assets/mini-ticket-charm.jpg"
+                alt=""
+                class="ticket-stamp-img"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <h3 class="ticket-movie" id="tMovie">Avengers: Doomsday</h3>
+            <p class="ticket-cinema" id="tCinema">Galaxy Cine+ Vincom Vinh</p>
+            <p class="ticket-couple" id="tCouple">Toàn ♥ Hiền</p>
+
+            <div class="ticket-grid">
+              <div>
+                <span class="ticket-label">Bắt đầu</span>
+                <span class="ticket-value ticket-value--amber" id="tStart">—</span>
+              </div>
+              <div>
+                <span class="ticket-label">Ra rạp dự kiến</span>
+                <span class="ticket-value" id="tEnd">—</span>
+              </div>
+              <div class="ticket-grid-full">
+                <span class="ticket-label">Kèo ăn chơi sau phim</span>
+                <span class="ticket-value ticket-value--foods" id="tFoods">—</span>
+              </div>
+            </div>
+
+            <div class="ticket-note" id="tNoteWrap">
+              <span class="ticket-label">Lời nhắn</span>
+              <div class="ticket-note-text" id="tNote">—</div>
+            </div>
+          </div>
+
+          <div class="ticket-tear" aria-hidden="true"></div>
+
+          <div class="ticket-stub">
+            <div class="ticket-code-row">
+              <div>
+                <span class="ticket-label">Mã vé</span>
+                <span class="ticket-code" id="tCode">GLX-00000</span>
+              </div>
+              <span class="ticket-status-pill">✓ Đã chốt</span>
+            </div>
+            <div class="ticket-barcode" aria-hidden="true"></div>
+            <div class="ticket-stub-foot" id="tTimestamp">VIP Couple Pass • Không hoàn hủy</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="ticket-actions">
+        <button type="button" class="btn-secondary" id="copyMsgBtn">📋 Copy tin nhắn gửi anh</button>
+        <button type="button" class="btn-primary" id="savePngBtn">💾 Lưu ảnh vé</button>
+      </div>
+
+      <button type="button" class="btn-ghost-link btn-restart" id="restartBtn">Chọn lại giờ / kèo khác</button>
+    </section>
+
+    <footer class="app-footer">
+      <span id="footerText">Made with warm cinema vibes by Toàn for Hiền</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
